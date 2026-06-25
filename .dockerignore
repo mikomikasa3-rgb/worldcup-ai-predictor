@@ -1,0 +1,11 @@
+.git
+.github
+.pytest_cache
+**/__pycache__
+**/*.pyc
+frontend/node_modules
+frontend/dist
+frontend/vite.log
+frontend/vite-error.log
+.env
+docs/screenshots

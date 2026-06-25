@@ -1,0 +1,24 @@
+# 作用：使用 Render Blueprint 部署 FastAPI Docker 服务。
+# 设计：敏感变量在 Render 控制台填写，不写入仓库。
+# 交互：docker/backend/Dockerfile、Supabase DATABASE_URL。
+services:
+  - type: web
+    name: worldcup-predictor-api
+    runtime: docker
+    dockerfilePath: ./docker/backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: FOOTBALL_DATA_API_TOKEN
+        sync: false
+      - key: SYNC_API_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: FOOTBALL_DATA_COMPETITION_CODE
+        value: WC
+      - key: FOOTBALL_DATA_SEASON
+        value: "2026"

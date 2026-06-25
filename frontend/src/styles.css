@@ -1,0 +1,111 @@
+/**
+ * 作用：定义 Tailwind 入口、主题变量和复用视觉类。
+ * 原因：赛事视觉统一集中管理，组件仍以可读的工具类为主。
+ * 交互：全部 React 组件。
+ */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", "PingFang SC", sans-serif;
+}
+
+:root {
+  color: #dce7f7;
+  background: #07111f;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(30, 211, 219, .08), transparent 32rem),
+    radial-gradient(circle at 100% 25%, rgba(139, 92, 246, .08), transparent 35rem),
+    #07111f;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.shell { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+.panel {
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 1rem;
+  background: rgba(255,255,255,.035);
+  box-shadow: 0 18px 60px rgba(0,0,0,.15);
+}
+.panel-accent {
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #74f5e4, #64d5ff);
+  box-shadow: 0 18px 50px rgba(70,220,220,.12);
+}
+.state-card {
+  border: 1px dashed rgba(148,163,184,.25);
+  border-radius: 1rem;
+  padding: 2rem;
+  background: rgba(255,255,255,.025);
+  color: #94a3b8;
+  font-size: .875rem;
+}
+.logo-mark {
+  display: grid; place-items: center; width: 2.45rem; height: 2.45rem;
+  border-radius: .75rem; background: #6ff5e5; color: #07111f;
+  font-weight: 1000; letter-spacing: -.08em; transform: skew(-6deg);
+}
+.nav-link {
+  border-radius: .65rem; padding: .55rem .8rem; color: #94a3b8;
+  font-size: .75rem; font-weight: 700; transition: .2s;
+}
+.nav-link:hover { color: white; background: rgba(255,255,255,.05); }
+.nav-link-active { color: #6ff5e5; background: rgba(111,245,229,.08); }
+.live-pill, .status-chip, .status-live {
+  display: inline-flex; align-items: center; gap: .45rem; width: fit-content;
+  border-radius: 999px; padding: .4rem .7rem; font-size: .65rem; font-weight: 800;
+}
+.live-pill, .status-live { color: #6ff5e5; background: rgba(111,245,229,.08); border: 1px solid rgba(111,245,229,.15); }
+.status-chip { color: #94a3b8; background: rgba(255,255,255,.05); }
+.live-dot { width: .42rem; height: .42rem; border-radius: 999px; background: #52f2a4; box-shadow: 0 0 0 .22rem rgba(82,242,164,.12); }
+.eyebrow { font-size: .64rem; font-weight: 900; letter-spacing: .22em; color: #6ff5e5; }
+.page-title { margin-top: .4rem; font-size: clamp(2rem, 5vw, 3.35rem); line-height: 1; font-weight: 1000; color: white; letter-spacing: -.04em; }
+.section-title { margin-top: .35rem; font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.1; font-weight: 950; color: white; letter-spacing: -.025em; }
+.score-number { font-variant-numeric: tabular-nums; font-weight: 1000; letter-spacing: -.055em; }
+.text-gradient { background: linear-gradient(90deg,#6ff5e5,#6ac9ff); -webkit-background-clip: text; color: transparent; }
+.tag { display: inline-flex; border-radius: 999px; background: rgba(255,255,255,.06); padding: .28rem .55rem; font-size: .62rem; color: #94a3b8; }
+.button-primary, .button-secondary {
+  border-radius: .8rem; padding: .75rem 1rem; font-size: .75rem; font-weight: 900; transition: .2s;
+}
+.button-primary { background: #6ff5e5; color: #07111f; box-shadow: 0 10px 30px rgba(111,245,229,.16); }
+.button-primary:hover { transform: translateY(-2px); background: white; }
+.button-secondary { color: white; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.04); }
+.button-secondary:hover { background: rgba(255,255,255,.09); }
+.filter-button {
+  white-space: nowrap; border-radius: 999px; padding: .55rem .85rem;
+  font-size: .7rem; font-weight: 800; color: #94a3b8; background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.07);
+}
+.filter-button-active { color: #07111f; background: #6ff5e5; border-color: #6ff5e5; }
+.rank-qualified, .rank-normal { display: grid; width: 1.55rem; height: 1.55rem; place-items: center; border-radius: .45rem; font-weight: 900; }
+.rank-qualified { color: #07111f; background: #6ff5e5; }
+.rank-normal { color: #64748b; background: rgba(255,255,255,.05); }
+.bracket-placeholder { display: grid; min-height: 7rem; place-items: center; border: 1px dashed rgba(148,163,184,.2); border-radius: 1rem; color: #475569; font-size: .7rem; }
+.step-number { font-size: .65rem; font-weight: 1000; color: #07111f; background: #6ff5e5; border-radius: .4rem; padding: .3rem .42rem; }
+
+.hero-grid {
+  background:
+    linear-gradient(120deg, rgba(7,17,31,.94), rgba(7,17,31,.58)),
+    repeating-linear-gradient(90deg, transparent 0 59px, rgba(255,255,255,.025) 60px),
+    repeating-linear-gradient(0deg, transparent 0 59px, rgba(255,255,255,.025) 60px),
+    #0a1d32;
+}
+.hero-score { position: absolute; right: 6%; bottom: -2rem; color: rgba(255,255,255,.035); font-size: clamp(8rem,24vw,18rem); font-weight: 1000; letter-spacing: -.12em; }
+.orb { position: absolute; border-radius: 999px; filter: blur(2px); }
+.orb-one { right: 8%; top: 15%; width: 8rem; height: 8rem; background: rgba(111,245,229,.12); box-shadow: 0 0 80px rgba(111,245,229,.1); }
+.orb-two { right: 24%; bottom: 12%; width: 3rem; height: 3rem; background: rgba(139,92,246,.25); }
+
+@media (max-width: 640px) {
+  .shell { width: min(100% - 1.25rem, 1180px); }
+  .hero-score { display: none; }
+}

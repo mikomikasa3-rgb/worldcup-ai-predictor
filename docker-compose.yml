@@ -1,0 +1,63 @@
+# 作用：一条命令启动 PostgreSQL、FastAPI 和 React/Nginx。
+# 设计：健康检查控制启动顺序，数据库使用命名卷持久化。
+# 交互：docker/backend、docker/frontend、根目录 .env。
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: worldcup_predictor
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d worldcup_predictor"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:-postgres}@database:5432/worldcup_predictor
+      FOOTBALL_DATA_API_TOKEN: ${FOOTBALL_DATA_API_TOKEN:-}
+      FOOTBALL_DATA_BASE_URL: https://api.football-data.org/v4
+      FOOTBALL_DATA_COMPETITION_CODE: WC
+      FOOTBALL_DATA_SEASON: "2026"
+      SYNC_API_KEY: ${SYNC_API_KEY:-}
+      CORS_ORIGINS: '["http://localhost:5173","http://localhost:8080"]'
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=3)"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  postgres_data:

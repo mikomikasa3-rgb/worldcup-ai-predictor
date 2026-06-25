@@ -1,0 +1,36 @@
+name: Sync deployed World Cup data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worldcup-data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOYED_API_URL: ${{ secrets.DEPLOYED_API_URL }}
+      SYNC_API_KEY: ${{ secrets.SYNC_API_KEY }}
+    steps:
+      - name: Sync matches
+        run: |
+          curl --fail --retry 3 --request POST \
+            --header "X-Sync-API-Key: $SYNC_API_KEY" \
+            "$DEPLOYED_API_URL/sync/matches"
+      - name: Sync standings
+        run: |
+          curl --fail --retry 3 --request POST \
+            --header "X-Sync-API-Key: $SYNC_API_KEY" \
+            "$DEPLOYED_API_URL/sync/standings"
+      - name: Update predictions
+        run: |
+          curl --fail --retry 3 --request POST \
+            --header "X-Sync-API-Key: $SYNC_API_KEY" \
+            "$DEPLOYED_API_URL/sync/predictions"
